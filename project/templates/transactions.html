@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions - Library System{% endblock %}
+
+{% block content %}
+<h2>Circulation & Fine Calculation (₹10/Day)</h2>
+
+<!-- Issue Form -->
+<div class="box" style="background-color: #f4fdf4; border: 1px solid #c3e6cb;">
+  <h3>Issue Book Transaction</h3>
+  <form action="{{ url_for('issue_book') }}" method="POST">
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label>Select Book *</label>
+        <select name="isbn" required>
+          <option value="">-- Select Available Book --</option>
+          {% for b in available_books %}
+          <option value="{{ b.isbn }}">{{ b.title }} (Copies Available: {{ b.available_copies }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex: 1;">
+        <label>Select Member *</label>
+        <select name="member_id" required>
+          <option value="">-- Select Member --</option>
+          {% for m in members %}
+          <option value="{{ m.id }}">{{ m.id }} - {{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex: 1;">
+        <label>Duration (Days) *</label>
+        <input type="number" name="days" value="14" min="1" max="60" required>
+      </div>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-green">Confirm Issue Transaction</button>
+  </form>
+</div>
+
+<!-- Transactions Table -->
+<div class="box">
+  <h3>All Borrow / Return Logs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tx ID</th>
+        <th>Book Title (ISBN)</th>
+        <th>Member (ID)</th>
+        <th>Issue Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Overdue Fine (₹10/day)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in transactions %}
+      <tr>
+        <td><code>{{ tx.id }}</code></td>
+        <td><b>{{ tx.book_title }}</b><br><small>ISBN: {{ tx.isbn }}</small></td>
+        <td>{{ tx.member_name }}<br><small>ID: {{ tx.member_id }}</small></td>
+        <td>{{ tx.issue_date }}</td>
+        <td>
+          {% if tx.is_overdue and tx.status == 'Borrowed' %}
+            <b style="color: red;">{{ tx.due_date }}</b>
+          {% else %}
+            {{ tx.due_date }}
+          {% endif %}
+        </td>
+        <td>
+          {% if tx.status == 'Borrowed' %}
+            {% if tx.is_overdue %}
+              <span class="badge badge-red">Overdue</span>
+            {% else %}
+              <span class="badge badge-orange">Borrowed</span>
+            {% endif %}
+          {% else %}
+            <span class="badge badge-green">Returned</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if tx.status == 'Borrowed' %}
+            {% if tx.is_overdue %}
+              <b style="color: red;">₹{{ "%.2f"|format(tx.calculated_fine) }}</b> ({{ tx.days_overdue }} days late)
+            {% else %}
+              ₹0.00
+            {% endif %}
+          {% else %}
+            ₹{{ "%.2f"|format(tx.fine_amount) }} Paid
+          {% endif %}
+        </td>
+        <td>
+          {% if tx.status == 'Borrowed' %}
+            <form action="{{ url_for('return_book', tx_id=tx.id) }}" method="POST" inline>
+              <input type="hidden" name="return_date" value="{{ today }}">
+              <button type="submit" class="btn btn-green" style="padding: 3px 8px; font-size: 12px;">Return Book</button>
+            </form>
+          {% else %}
+            <small style="color: #666;">Done ({{ tx.return_date }})</small>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">No transactions recorded.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

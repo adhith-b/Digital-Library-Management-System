@@ -1,0 +1,54 @@
+[
+  {
+    "id": "TX-1000",
+    "isbn": "978-0451524935",
+    "book_title": "1984",
+    "member_id": "MEM-1003",
+    "member_name": "Dr. Ramesh Verma",
+    "issue_date": "2026-06-01",
+    "due_date": "2026-06-15",
+    "return_date": "2026-06-18",
+    "status": "Returned",
+    "fine_amount": 30.0,
+    "fine_paid": true
+  },
+  {
+    "id": "TX-1001",
+    "isbn": "978-0061120084",
+    "book_title": "To Kill a Mockingbird",
+    "member_id": "MEM-1001",
+    "member_name": "Aarav Sharma",
+    "issue_date": "2026-07-01",
+    "due_date": "2026-07-15",
+    "return_date": null,
+    "status": "Borrowed",
+    "fine_amount": 0.0,
+    "fine_paid": false
+  },
+  {
+    "id": "TX-1002",
+    "isbn": "978-0132350884",
+    "book_title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "member_id": "MEM-1002",
+    "member_name": "Priya Patel",
+    "issue_date": "2026-07-18",
+    "due_date": "2026-07-28",
+    "return_date": null,
+    "status": "Borrowed",
+    "fine_amount": 0.0,
+    "fine_paid": false
+  },
+  {
+    "id": "TX-1003",
+    "isbn": "978-0451524935",
+    "book_title": "1984",
+    "member_id": "MEM-1004",
+    "member_name": "Ananya Roy",
+    "issue_date": "2026-07-05",
+    "due_date": "2026-07-12",
+    "return_date": null,
+    "status": "Borrowed",
+    "fine_amount": 0.0,
+    "fine_paid": false
+  }
+]

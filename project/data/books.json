@@ -1,0 +1,68 @@
+[
+  {
+    "isbn": "978-0131103627",
+    "title": "The C Programming Language",
+    "author": "Brian W. Kernighan, Dennis M. Ritchie",
+    "category": "Computer Science",
+    "total_copies": 5,
+    "available_copies": 3,
+    "publisher": "Prentice Hall",
+    "year": 1988,
+    "borrow_count": 14
+  },
+  {
+    "isbn": "978-0132350884",
+    "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "author": "Robert C. Martin",
+    "category": "Computer Science",
+    "total_copies": 4,
+    "available_copies": 1,
+    "publisher": "Prentice Hall",
+    "year": 2008,
+    "borrow_count": 22
+  },
+  {
+    "isbn": "978-0201616224",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt, David Thomas",
+    "category": "Computer Science",
+    "total_copies": 6,
+    "available_copies": 4,
+    "publisher": "Addison-Wesley",
+    "year": 1999,
+    "borrow_count": 18
+  },
+  {
+    "isbn": "978-0061120084",
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "category": "Fiction",
+    "total_copies": 3,
+    "available_copies": 0,
+    "publisher": "Harper Perennial",
+    "year": 1960,
+    "borrow_count": 9
+  },
+  {
+    "isbn": "978-0451524935",
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "Dystopian",
+    "total_copies": 5,
+    "available_copies": 2,
+    "publisher": "Signet Classic",
+    "year": 1949,
+    "borrow_count": 30
+  },
+  {
+    "isbn": "978-0547928227",
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "category": "Fantasy",
+    "total_copies": 4,
+    "available_copies": 3,
+    "publisher": "Mariner Books",
+    "year": 1937,
+    "borrow_count": 16
+  }
+]

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library System{% endblock %}
+
+{% block content %}
+<h2>Library Overview Dashboard</h2>
+
+<!-- Dashboard Cards -->
+<div class="cards-row">
+  <div class="card-box">
+    <h3>Total Book Titles</h3>
+    <div class="card-number">{{ total_books }}</div>
+    <small>Total Copies: {{ total_copies }}</small>
+  </div>
+
+  <div class="card-box">
+    <h3>Registered Members</h3>
+    <div class="card-number">{{ total_members }}</div>
+    <small>Students & Faculty</small>
+  </div>
+
+  <div class="card-box">
+    <h3>Currently Issued</h3>
+    <div class="card-number">{{ active_borrowed }}</div>
+    <small>Books Out</small>
+  </div>
+
+  <div class="card-box" style="border-color: #dc3545;">
+    <h3 style="color: #dc3545;">Overdue Items</h3>
+    <div class="card-number" style="color: #dc3545;">{{ overdue_count }}</div>
+    <small>Total Fine: ₹{{ "%.2f"|format(total_pending_fine) }}</small>
+  </div>
+</div>
+
+<!-- Overdue Warning -->
+{% if overdue_list %}
+<div class="box" style="border: 1px solid #dc3545; background-color: #fff8f8;">
+  <h3 style="color: #dc3545;">Overdue Books (Fine: ₹10/day)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tx ID</th>
+        <th>Book Title</th>
+        <th>Member Name</th>
+        <th>Due Date</th>
+        <th>Days Late</th>
+        <th>Fine Amount</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tx in overdue_list %}
+      <tr>
+        <td>{{ tx.id }}</td>
+        <td><b>{{ tx.book_title }}</b></td>
+        <td>{{ tx.member_name }} ({{ tx.member_id }})</td>
+        <td style="color: red; font-weight: bold;">{{ tx.due_date }}</td>
+        <td><span class="badge badge-red">{{ tx.days_overdue }} days</span></td>
+        <td><b>₹{{ "%.2f"|format(tx.calculated_fine) }}</b></td>
+        <td>
+          <form action="{{ url_for('return_book', tx_id=tx.id) }}" method="POST">
+            <button type="submit" class="btn btn-green">Return Book</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- Quick Issue Form & Recent Activity -->
+<div style="display: flex; gap: 20px;">
+  
+  <!-- Left Column: Recent Activity -->
+  <div class="box" style="flex: 2;">
+    <h3>Recent Circulation Activity</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tx ID</th>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Issue Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tx in recent_transactions %}
+        <tr>
+          <td>{{ tx.id }}</td>
+          <td>{{ tx.book_title }}</td>
+          <td>{{ tx.member_name }}</td>
+          <td>{{ tx.issue_date }}</td>
+          <td>
+            {% if tx.status == 'Borrowed' %}
+              {% if tx.is_overdue %}
+                <span class="badge badge-red">Overdue</span>
+              {% else %}
+                <span class="badge badge-orange">Borrowed</span>
+              {% endif %}
+            {% else %}
+              <span class="badge badge-green">Returned</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No transactions recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Right Column: Quick Issue Form -->
+  <div class="box" style="flex: 1;">
+    <h3>Quick Issue Book</h3>
+    <form action="{{ url_for('issue_book') }}" method="POST">
+      <label>Select Book:</label>
+      <select name="isbn" required>
+        <option value="">-- Choose Available Book --</option>
+        {% for b in available_books %}
+        <option value="{{ b.isbn }}">{{ b.title }} (Copies: {{ b.available_copies }})</option>
+        {% endfor %}
+      </select>
+
+      <label>Select Member:</label>
+      <select name="member_id" required>
+        <option value="">-- Choose Member --</option>
+        {% for m in members %}
+        <option value="{{ m.id }}">{{ m.id }} - {{ m.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Borrow Duration (Days):</label>
+      <input type="number" name="days" value="14" min="1" max="60" required>
+
+      <br><br>
+      <button type="submit" class="btn" style="width: 100%;">Issue Book</button>
+    </form>
+  </div>
+
+</div>
+
+{% endblock %}

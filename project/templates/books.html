@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Books Catalog - Library System{% endblock %}
+
+{% block content %}
+<h2>Book Catalog & Management</h2>
+
+<!-- Search Bar & Add Book Form Toggle -->
+<div class="box">
+  <form action="{{ url_for('books') }}" method="GET" style="display: flex; gap: 10px;">
+    <input type="text" name="search" value="{{ search_query }}" placeholder="Search by Title, Author, or ISBN..." style="flex: 1;">
+    <button type="submit" class="btn">Search</button>
+    {% if search_query %}
+      <a href="{{ url_for('books') }}" class="btn btn-grey">Clear Search</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Add Book Form (Visible to Admin or directly accessible) -->
+{% if session.get('is_admin') %}
+<div class="box" style="background-color: #f0f7ff; border: 1px solid #b6d4fe;">
+  <h3>Add New Book (Admin Only)</h3>
+  <form action="{{ url_for('add_book') }}" method="POST">
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label>Book Title *</label>
+        <input type="text" name="title" required>
+      </div>
+      <div style="flex: 1;">
+        <label>Author *</label>
+        <input type="text" name="author" required>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+      <div style="flex: 1;">
+        <label>ISBN Number *</label>
+        <input type="text" name="isbn" placeholder="e.g. 978-0131103627" required>
+      </div>
+      <div style="flex: 1;">
+        <label>Category</label>
+        <input type="text" name="category" placeholder="Computer Science">
+      </div>
+      <div style="flex: 1;">
+        <label>Total Copies *</label>
+        <input type="number" name="copies" value="3" min="1" required>
+      </div>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-green">Save Book to Database</button>
+  </form>
+</div>
+{% endif %}
+
+<!-- Books Table -->
+<div class="box">
+  <h3>All Books List</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ISBN</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Available / Total Copies</th>
+        <th>Times Borrowed</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td><code>{{ book.isbn }}</code></td>
+        <td><b>{{ book.title }}</b></td>
+        <td>{{ book.author }}</td>
+        <td><span class="badge badge-blue">{{ book.category }}</span></td>
+        <td>
+          {% if book.available_copies > 0 %}
+            <span class="badge badge-green">{{ book.available_copies }} / {{ book.total_copies }} Available</span>
+          {% else %}
+            <span class="badge badge-red">0 / {{ book.total_copies }} Out of Stock</span>
+          {% endif %}
+        </td>
+        <td>{{ book.borrow_count or 0 }}</td>
+        <td>
+          {% if book.available_copies > 0 %}
+            <button onclick="document.getElementById('issue_isbn').value='{{ book.isbn }}'; window.scrollTo(0, document.body.scrollHeight);" class="btn btn-green" style="padding: 3px 8px; font-size: 12px;">Issue</button>
+          {% else %}
+            <button onclick="document.getElementById('reserve_isbn').value='{{ book.isbn }}'; window.scrollTo(0, document.body.scrollHeight);" class="btn btn-orange" style="padding: 3px 8px; font-size: 12px;">Reserve</button>
+          {% endif %}
+
+          {% if session.get('is_admin') %}
+            <form action="{{ url_for('delete_book', isbn=book.isbn) }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete this book?');">
+              <button type="submit" class="btn btn-red" style="padding: 3px 8px; font-size: 12px;">Delete</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No books found in catalog.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Quick Action Panel at bottom -->
+<div style="display: flex; gap: 20px;">
+  <!-- Issue Form -->
+  <div class="box" style="flex: 1;">
+    <h3>Issue Book Form</h3>
+    <form action="{{ url_for('issue_book') }}" method="POST">
+      <label>Book ISBN:</label>
+      <input type="text" name="isbn" id="issue_isbn" required placeholder="Enter or select ISBN">
+
+      <label>Select Member:</label>
+      <select name="member_id" required>
+        <option value="">-- Choose Member --</option>
+        {% for m in members %}
+        <option value="{{ m.id }}">{{ m.id }} - {{ m.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Borrow Days:</label>
+      <input type="number" name="days" value="14" required>
+
+      <br><br>
+      <button type="submit" class="btn btn-green">Issue Book</button>
+    </form>
+  </div>
+
+  <!-- Reserve Form -->
+  <div class="box" style="flex: 1;">
+    <h3>Reserve Book Form</h3>
+    <form action="{{ url_for('add_reservation') }}" method="POST">
+      <label>Book ISBN:</label>
+      <input type="text" name="isbn" id="reserve_isbn" required placeholder="Enter or select ISBN">
+
+      <label>Select Member:</label>
+      <select name="member_id" required>
+        <option value="">-- Choose Member --</option>
+        {% for m in members %}
+        <option value="{{ m.id }}">{{ m.id }} - {{ m.name }}</option>
+        {% endfor %}
+      </select>
+
+      <br><br>
+      <button type="submit" class="btn btn-orange">Submit Reservation</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

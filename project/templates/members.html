@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Members - Library System{% endblock %}
+
+{% block content %}
+<h2>Member Directory & Registration</h2>
+
+<!-- Add Member Form -->
+<div class="box" style="background-color: #fcfcfc;">
+  <h3>Register New Member</h3>
+  <form action="{{ url_for('add_member') }}" method="POST">
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label>Full Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Aarav Sharma">
+      </div>
+      <div style="flex: 1;">
+        <label>Email Address *</label>
+        <input type="email" name="email" required placeholder="aarav@example.edu">
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+      <div style="flex: 1;">
+        <label>Phone Number</label>
+        <input type="text" name="phone" placeholder="+91 9876543210">
+      </div>
+      <div style="flex: 1;">
+        <label>Member Role *</label>
+        <select name="role" required>
+          <option value="Student">Student</option>
+          <option value="Faculty">Faculty</option>
+        </select>
+      </div>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-green">Register Member</button>
+  </form>
+</div>
+
+<!-- Member List Table -->
+<div class="box">
+  <h3>Registered Members Roster</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Member ID</th>
+        <th>Full Name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Registration Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td><code>{{ m.id }}</code></td>
+        <td><b>{{ m.name }}</b></td>
+        <td><span class="badge badge-blue">{{ m.role }}</span></td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.phone or 'N/A' }}</td>
+        <td>{{ m.joined_date }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No members registered yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

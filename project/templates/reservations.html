@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Reservations - Library System{% endblock %}
+
+{% block content %}
+<h2>Book Reservations Queue</h2>
+
+<!-- Add Reservation Form -->
+<div class="box">
+  <h3>Reserve a Book</h3>
+  <form action="{{ url_for('add_reservation') }}" method="POST">
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <label>Select Book *</label>
+        <select name="isbn" required>
+          <option value="">-- Choose Book --</option>
+          {% for b in books %}
+          <option value="{{ b.isbn }}">{{ b.title }} (ISBN: {{ b.isbn }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex: 1;">
+        <label>Select Member *</label>
+        <select name="member_id" required>
+          <option value="">-- Choose Member --</option>
+          {% for m in members %}
+          <option value="{{ m.id }}">{{ m.id }} - {{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <br>
+    <button type="submit" class="btn btn-orange">Submit Reservation</button>
+  </form>
+</div>
+
+<!-- Reservations List Table -->
+<div class="box">
+  <h3>Active & Past Reservations</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Reservation ID</th>
+        <th>Book Title</th>
+        <th>Member Name</th>
+        <th>Date Reserved</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for res in reservations %}
+      <tr>
+        <td><code>{{ res.id }}</code></td>
+        <td><b>{{ res.book_title }}</b></td>
+        <td>{{ res.member_name }} ({{ res.member_id }})</td>
+        <td>{{ res.date }}</td>
+        <td>
+          {% if res.status == 'Pending' %}
+            <span class="badge badge-orange">Pending Hold</span>
+          {% else %}
+            <span class="badge badge-green">{{ res.status }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No reservation records found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

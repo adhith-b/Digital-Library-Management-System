@@ -1,0 +1,38 @@
+[
+  {
+    "id": "MEM-1001",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@example.edu",
+    "phone": "+91 98765 43210",
+    "role": "Student",
+    "department": "Computer Science",
+    "joined_date": "2025-08-15"
+  },
+  {
+    "id": "MEM-1002",
+    "name": "Priya Patel",
+    "email": "priya.patel@example.edu",
+    "phone": "+91 98123 45678",
+    "role": "Student",
+    "department": "Electrical Engineering",
+    "joined_date": "2025-09-01"
+  },
+  {
+    "id": "MEM-1003",
+    "name": "Dr. Ramesh Verma",
+    "email": "ramesh.verma@example.edu",
+    "phone": "+91 94567 89012",
+    "role": "Faculty",
+    "department": "Mathematics",
+    "joined_date": "2024-01-10"
+  },
+  {
+    "id": "MEM-1004",
+    "name": "Ananya Roy",
+    "email": "ananya.roy@example.edu",
+    "phone": "+91 97890 12345",
+    "role": "Student",
+    "department": "Information Technology",
+    "joined_date": "2026-01-20"
+  }
+]

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Library System{% endblock %}
+
+{% block content %}
+<h2>Library Analytics & Most Borrowed Books Report</h2>
+
+<!-- Summary Cards -->
+<div class="cards-row">
+  <div class="card-box">
+    <h3>Total Borrowing Transactions</h3>
+    <div class="card-number">{{ total_transactions }}</div>
+  </div>
+
+  <div class="card-box">
+    <h3>Total Fines Collected</h3>
+    <div class="card-number" style="color: #28a745;">₹{{ "%.2f"|format(total_fines) }}</div>
+  </div>
+</div>
+
+<!-- Most Borrowed Books Table -->
+<div class="box">
+  <h3>"Most Borrowed Books" Report</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>ISBN</th>
+        <th>Book Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Total Times Borrowed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for book in most_borrowed %}
+      <tr>
+        <td><b>#{{ loop.index }}</b></td>
+        <td><code>{{ book.isbn }}</code></td>
+        <td><b>{{ book.title }}</b></td>
+        <td>{{ book.author }}</td>
+        <td><span class="badge badge-blue">{{ book.category }}</span></td>
+        <td><b style="color: #007bff;">{{ book.borrow_count or 0 }} Borrows</b></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No books in report.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

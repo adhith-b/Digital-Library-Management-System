@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Library Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>Library Management System</h1>
+    {% if session.get('is_admin') %}
+      <span class="admin-badge">Admin Mode Active | <a href="{{ url_for('logout') }}" style="color:white;">Logout</a></span>
+    {% else %}
+      <span style="float: right;"><a href="{{ url_for('login') }}" style="color:#fff;">Admin Login</a></span>
+    {% endif %}
+    
+    <nav>
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('books') }}">Books Catalog</a>
+      <a href="{{ url_for('members') }}">Members</a>
+      <a href="{{ url_for('transactions') }}">Transactions</a>
+      <a href="{{ url_for('reservations') }}">Reservations</a>
+      <a href="{{ url_for('reports') }}">Reports</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>
+    <p>Mini Project: Digital Library Management System (Python Flask & JSON Storage)</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
